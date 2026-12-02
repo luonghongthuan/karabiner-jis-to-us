@@ -12,7 +12,6 @@ fi
 
 mkdir -p "$KB/assets/complex_modifications"
 cp "$DIR/jis-to-us.json" "$KB/assets/complex_modifications/jis-to-us.json"
-cp "$DIR/simple-modifications.json" "$KB/assets/simple-modifications-jis.json"
 
 if [ -f "$KB/karabiner.json" ]; then
   cp "$KB/karabiner.json" "$KB/karabiner.json.bak-$(date +%Y%m%d%H%M%S)"
@@ -29,7 +28,7 @@ rules = json.load(open(f"{kb}/assets/complex_modifications/jis-to-us.json"))["ru
 profile = next((p for p in cfg["profiles"] if p.get("selected")), cfg["profiles"][0])
 profile.setdefault("complex_modifications", {})["rules"] = rules
 profile.setdefault("virtual_hid_keyboard", {})["keyboard_type_v2"] = "ansi"
-profile["simple_modifications"] = json.load(open(f"{kb}/assets/simple-modifications-jis.json"))
+profile["simple_modifications"] = [m for m in profile.get("simple_modifications", []) if m.get("from", {}).get("key_code") not in ("caps_lock", "left_control")]
 json.dump(cfg, open(cfg_path, "w"), indent=4, ensure_ascii=False)
-print(f"Enabled {len(rules)} rules + {len(profile['simple_modifications'])} simple modifications in profile '{profile['name']}'")
+print(f"Enabled {len(rules)} rules in profile '{profile['name']}'")
 PY

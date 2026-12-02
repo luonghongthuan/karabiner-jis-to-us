@@ -14,7 +14,7 @@ cd karabiner-jis-to-us
 1. Cài Karabiner-Elements bằng Homebrew nếu máy chưa có. Lần đầu cần mở app, cấp quyền rồi chạy lại script.
 2. Chép `jis-to-us.json` vào `~/.config/karabiner/assets/complex_modifications/`.
 3. Backup `karabiner.json` thành `karabiner.json.bak-<timestamp>`.
-4. Bật toàn bộ rule trong profile đang chọn, đổi chỗ Caps Lock và Control (`simple-modifications.json`), đặt Virtual Keyboard là `ansi`.
+4. Bật toàn bộ rule trong profile đang chọn, xóa Simple Modifications cũ của `caps_lock`/`left_control` (tránh xung đột), đặt Virtual Keyboard là `ansi`.
 
 Karabiner tự nạp lại config, không cần khởi động lại.
 
@@ -33,10 +33,26 @@ Karabiner tự nạp lại config, không cần khởi động lại.
 | `_` | `international1` | Right Shift |
 | 英数 | `japanese_eisuu` | Tap: input Australian. Hold: Left Command |
 | かな | `japanese_kana` | Tap: input Vietnamese Telex. Hold: Right Command |
-| Control (cạnh A) | `left_control` | Caps Lock |
+| Control (cạnh A) | `left_control` | Tap: Escape. Hold: Left Control |
 | Caps Lock (góc dưới trái) | `caps_lock` | Left Control |
 
-Hai dòng cuối là Simple Modifications (file `simple-modifications.json`), xem trong Karabiner Settings → Simple Modifications. Muốn bỏ thì xóa ở đó hoặc làm rỗng file rồi chạy lại `install.sh`.
+Không còn phím Caps Lock. Cần viết hoa liên tục thì giữ Shift.
+
+## Tinh chỉnh macOS (`macos-defaults.sh`)
+
+```bash
+./macos-defaults.sh          # apply
+./macos-defaults.sh --undo   # restore macOS defaults
+```
+
+Đăng xuất rồi đăng nhập lại để có hiệu lực.
+
+| Setting | Giá trị | Lợi ích |
+|---|---|---|
+| KeyRepeat / InitialKeyRepeat | `2` / `15` | Giữ phím lặp nhanh, ít chờ |
+| ApplePressAndHoldEnabled | `false` | Giữ phím thì lặp ký tự, không hiện popup dấu (Telex vẫn gõ dấu bình thường) |
+| NSAutomaticCapitalization / PeriodSubstitution / SpellingCorrection | `false` | Không tự viết hoa, tự thêm dấu chấm hay tự sửa chính tả |
+| NSAutomaticQuote / DashSubstitution | `false` | Không đổi `"` thành `“` và `--` thành `—` khi gõ lệnh hoặc code |
 
 ## Tùy chỉnh
 

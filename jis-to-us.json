@@ -4,19 +4,64 @@
     {
       "description": "JIS: ¥ key -> ` ~",
       "manipulators": [
-        { "type": "basic", "from": { "key_code": "international3", "modifiers": { "optional": ["any"] } }, "to": [{ "key_code": "grave_accent_and_tilde" }] }
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "international3",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "grave_accent_and_tilde"
+            }
+          ]
+        }
       ]
     },
     {
       "description": "JIS: ] key next to Enter -> \\ |",
       "manipulators": [
-        { "type": "basic", "from": { "key_code": "non_us_pound", "modifiers": { "optional": ["any"] } }, "to": [{ "key_code": "backslash" }] }
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "non_us_pound",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "backslash"
+            }
+          ]
+        }
       ]
     },
     {
       "description": "JIS: _ key -> right shift",
       "manipulators": [
-        { "type": "basic", "from": { "key_code": "international1", "modifiers": { "optional": ["any"] } }, "to": [{ "key_code": "right_shift" }] }
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "international1",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_shift"
+            }
+          ]
+        }
       ]
     },
     {
@@ -24,9 +69,27 @@
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "japanese_eisuu", "modifiers": { "optional": ["any"] } },
-          "to": [{ "key_code": "left_command", "lazy": true }],
-          "to_if_alone": [{ "select_input_source": { "input_source_id": "^com\\.apple\\.keylayout\\.Australian$" } }]
+          "from": {
+            "key_code": "japanese_eisuu",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_command",
+              "lazy": true
+            }
+          ],
+          "to_if_alone": [
+            {
+              "select_input_source": {
+                "input_source_id": "^com\\.apple\\.keylayout\\.Australian$"
+              }
+            }
+          ]
         }
       ]
     },
@@ -35,9 +98,75 @@
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "japanese_kana", "modifiers": { "optional": ["any"] } },
-          "to": [{ "key_code": "right_command", "lazy": true }],
-          "to_if_alone": [{ "select_input_source": { "input_mode_id": "^com\\.apple\\.inputmethod\\.VietnameseSimpleTelex$" } }]
+          "from": {
+            "key_code": "japanese_kana",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_command",
+              "lazy": true
+            }
+          ],
+          "to_if_alone": [
+            {
+              "select_input_source": {
+                "input_mode_id": "^com\\.apple\\.inputmethod\\.VietnameseSimpleTelex$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "JIS: Control key next to A -> tap Escape, hold Left Control",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "left_control",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_control",
+              "lazy": true
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "escape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "JIS: Caps Lock key (bottom-left) -> Left Control",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_control"
+            }
+          ]
         }
       ]
     }
